@@ -3,5 +3,6 @@
 settings.json
 .vscode/
 .commandcode/
-taste.md
+/taste.md
 __pycache__/
+__pycache__/*.pyc
