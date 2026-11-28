@@ -1,8 +1,14 @@
-.venv
-.venv/
-settings.json
-.vscode/
-.commandcode/
-/taste.md
+# Python
 __pycache__/
-__pycache__/*.pyc
+*.py[cod]
+.venv/
+venv/
+
+# エディタ / ツール
+.vscode/
+settings.json
+.commandcode/
+
+# OS
+.DS_Store
+Thumbs.db
