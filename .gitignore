@@ -2,3 +2,6 @@
 .venv/
 /settings.json
 .vscode/
+.commandcode/
+taste.md
+.pycache/
