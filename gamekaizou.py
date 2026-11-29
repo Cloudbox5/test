@@ -34,10 +34,11 @@ if __name__ == "__main__":
         if choice not in [1, 2, 3]:
             print("無効な選択です。1から3の数字を入力してください。")
             choice = 0
-        print(f"OK、あなたの選択は {choice} です。これでよろしいですか？")
-        if input("y/n : ").lower() != "y":
-            print("選択をキャンセルしました。最初からやり直してください。")
-            choice = 0
+        else:
+            print(f"OK、あなたの選択は {choice} です。これでよろしいですか？")
+            if input("y/n : ").lower() != "y":
+                print("選択をキャンセルしました。最初からやり直してください。")
+                choice = 0
         time.sleep(0.3)
     except ValueError:
         print("無効な入力です。最初からやり直してください。")
