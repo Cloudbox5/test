@@ -31,7 +31,6 @@ def exit_game(flag: int = 1) -> None:
             print("それなら、もう一度挑戦してみましょう。")
 
 def janken_game() -> None | int:
-    global a
     janken: dict[str, int] = {"グー": 1, "チョキ": 2, "パー": 3}
     computer_hand: str
     computer_value: int
