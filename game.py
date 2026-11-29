@@ -1,18 +1,6 @@
 import random as joshu
 import time as sleep
-
-def janken_game() -> None:
-    janken: dict[str, int] = {"グー": 1, "チョキ": 2, "パー": 3}
-    computer_hand: str
-    computer_value: int
-    computer_hand, computer_value = joshu.choice(list(janken.items()))
-    print(f"コンピュータの手は: {computer_hand}")
-    print("只今より、じゃんけんを開始します。")
-    print("1: グー, 2: チョキ, 3: パー")
-    print("じゃんけんの手を入力してください。")
-    flag_game: int = 0
-    def exit_game(flag: int = 1) -> None:
-        def sleep_exit() -> None:
+def sleep_exit() -> None:
             sleep.sleep(1)
             print("そ")
             sleep.sleep(1)
@@ -22,7 +10,9 @@ def janken_game() -> None:
             sleep.sleep(1)
             print("も")
             sleep.sleep(0.2)
-            return
+            return None
+def exit_game(flag: int = 1) -> None:
+        
         if flag == 1:
             print("あなたは悔しいですか？")
             sleep_exit()
@@ -38,6 +28,17 @@ def janken_game() -> None:
             sleep_exit()
             print("あいこなんて面白くないですか？")
             print("それなら、もう一度挑戦してみましょう。")
+
+def janken_game() -> None:
+    janken: dict[str, int] = {"グー": 1, "チョキ": 2, "パー": 3}
+    computer_hand: str
+    computer_value: int
+    computer_hand, computer_value = joshu.choice(list(janken.items()))
+    print(f"コンピュータの手は: {computer_hand}")
+    print("只今より、じゃんけんを開始します。")
+    print("1: グー, 2: チョキ, 3: パー")
+    print("じゃんけんの手を入力してください。")
+    flag_game: int = 0
     try:
         user_input: int = int(input("あなたの手を選んでください（1-3）: "))
     except (ValueError, TypeError):
@@ -71,5 +72,7 @@ def janken_game() -> None:
             print("あなたの負けです。")
             flag_game = 2
     exit_game(flag_game)
+
+
 if __name__ == "__main__":
     janken_game()
