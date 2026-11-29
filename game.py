@@ -31,6 +31,7 @@ def exit_game(flag: int = 1) -> None:
             print("それなら、もう一度挑戦してみましょう。")
 
 def janken_game() -> None | int:
+    EXIT_CODE: int = 9
     janken: dict[str, int] = {"グー": 1, "チョキ": 2, "パー": 3}
     computer_hand: str
     computer_value: int
@@ -43,7 +44,7 @@ def janken_game() -> None | int:
     try:
         user_input= (input("あなたの手を選んでください（1-3）: "))
         if user_input.lower() == "n":
-            return 9
+            return EXIT_CODE
         user_input = int(user_input)
     except (ValueError):
         print("無効な入力です。1から3の数字を入力してください。")
