@@ -1,16 +1,17 @@
 import random as joshu
-import time as sleep
+import time
 def sleep_exit() -> None:
-            sleep.sleep(1)
+            time.sleep(1)
             print("そ")
-            sleep.sleep(1)
+            time.sleep(1)
             print("れ")
-            sleep.sleep(1)
+            time.sleep(1)
             print("と")
-            sleep.sleep(1)
+            time.sleep(1)
             print("も")
-            sleep.sleep(0.2)
+            time.sleep(0.2)
             return None
+
 def exit_game(flag: int = 1) -> None:
         
         if flag == 1:
@@ -29,7 +30,8 @@ def exit_game(flag: int = 1) -> None:
             print("あいこなんて面白くないですか？")
             print("それなら、もう一度挑戦してみましょう。")
 
-def janken_game() -> None:
+def janken_game() -> None | int:
+    global a
     janken: dict[str, int] = {"グー": 1, "チョキ": 2, "パー": 3}
     computer_hand: str
     computer_value: int
@@ -72,6 +74,8 @@ def janken_game() -> None:
             print("あなたの負けです。")
             flag_game = 2
     exit_game(flag_game)
+    if flag_game == 1:
+         return 1
 
 
 if __name__ == "__main__":
