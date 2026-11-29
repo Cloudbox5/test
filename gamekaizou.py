@@ -1,4 +1,5 @@
 from game import janken_game
+import time
     
 def threeroop(a: int = 0) -> None: #通算勝利数が3になるまでじゃんけんを繰り返すモード。
     while a < 3:
@@ -27,4 +28,18 @@ def play() -> None: #終了表示付き。ぶっちゃけいらないと思う�
     janken_game()
     print("ゲームを終了します。")
 if __name__ == "__main__":
-    rooplay()
+    try:
+        choice_input = input("じゃんけんモードを選択してください:\n1: 勝利数3回で終了\n2: Nを入力するまで繰り返す\n3: 1回だけプレイ\n選択肢 (1-3): ")
+        choice = int(choice_input)
+        print(f"OK")
+        time.sleep(0.3)
+        if choice == 1:
+            threeroop()
+        elif choice == 2:
+            rooplay()
+        elif choice == 3:
+            play()
+        else:
+            raise(ValueError)
+    except ValueError:
+        print("無効な入力です。最初からやり直してください。")
