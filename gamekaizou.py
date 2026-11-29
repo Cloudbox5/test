@@ -31,15 +31,22 @@ if __name__ == "__main__":
     try:
         choice_input = input("じゃんけんモードを選択してください:\n1: 勝利数3回で終了\n2: Nを入力するまで繰り返す\n3: 1回だけプレイ\n選択肢 (1-3): ")
         choice = int(choice_input)
-        print(f"OK")
+        if choice not in [1, 2, 3]:
+            print("無効な選択です。1から3の数字を入力してください。")
+            choice = 0
+        print(f"OK、あなたの選択は {choice} です。これでよろしいですか？")
+        if input("y/n : ").lower() != "y":
+            print("選択をキャンセルしました。最初からやり直してください。")
+            choice = 0
         time.sleep(0.3)
-        if choice == 1:
-            threeroop()
-        elif choice == 2:
-            rooplay()
-        elif choice == 3:
-            play()
-        else:
-            raise(ValueError)
     except ValueError:
         print("無効な入力です。最初からやり直してください。")
+        choice = 0
+    if choice == 1:
+        threeroop()
+    elif choice == 2:
+        rooplay()
+    elif choice == 3:
+        play()
+    else:
+        pass
