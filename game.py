@@ -81,9 +81,9 @@ def janken_game() -> None | int:
     exit_game(flag_game)
     if flag_game == 1:
          return 1
-    if flag_game == 2:
+    elif flag_game == 2:
          return COMPUTER_WINS
-    if flag_game == 3:
+    elif flag_game == 3:
          return AIKO
 
 

@@ -21,8 +21,10 @@ def rooplay() -> None: #Nを入力するまでじゃんけんを繰り返す。
         if sauser == 9:
             print("ゲームを終了します。")
             break
-        play_again = input("もう一度プレイしますか？ (y/n): ")
-        if play_again.lower() != 'y':
+        if sauser is None:
+            continue
+        print("もう一度プレイしますか?")
+        if input("y/n : ").lower() != "y":
             print("ゲームを終了します。")
             break
 
