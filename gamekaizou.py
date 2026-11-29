@@ -8,11 +8,12 @@ def threeroop() -> None: #通算勝利数が3になるまでじゃんけんを�
             print("ゲームを終了します。")
             break
         elif result == 1:
-            a += result
+            a += 1
         if a == 3:
             print("おめでとうございます！ゲームクリアです。")
             return None
         print(f"現在の勝利数: {a}。あと{3-a}回勝利でゲームクリアです。")
+
 
 def rooplay() -> None: #Nを入力するまでじゃんけんを繰り返す。
     while True:
@@ -24,10 +25,12 @@ def rooplay() -> None: #Nを入力するまでじゃんけんを繰り返す。
         if play_again.lower() != 'y':
             print("ゲームを終了します。")
             break
+
+
 def play() -> None: #終了表示付き。ぶっちゃけいらないと思うが、なんとなくで残している。
     janken_game()
     print("ゲームを終了します。")
-def comthreep() -> None:
+def comthreep() -> None: #コンピュータかプレイヤーが3勝するまで終わらないモード。
     player_wins: int = 0
     computer_wins: int = 0
     aiko: int = 0
@@ -46,6 +49,8 @@ def comthreep() -> None:
             computer_wins += 1
         elif result == 7:
             aiko += 1
+        elif result == 99:
+            aiko += 1
         else:
             pass
         if player_wins < 3 and computer_wins < 3:
@@ -55,6 +60,8 @@ def comthreep() -> None:
         print("あなたの勝利ですね")
     if computer_wins == 3:
         print("あなたは敗北者です。")
+
+
 def select_mode() -> int: #無効な入力やキャンセル時は選択をやり直す。
     while True:
         try:

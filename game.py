@@ -34,6 +34,7 @@ def janken_game() -> None | int:
     EXIT_CODE: int = 9
     COMPUTER_WINS = 8
     AIKO = 7
+    ROUND_TUZITUMA = 99
     janken: dict[str, int] = {"グー": 1, "チョキ": 2, "パー": 3}
     computer_hand: str
     computer_value: int
@@ -50,10 +51,10 @@ def janken_game() -> None | int:
         user_input = int(user_input)
     except (ValueError):
         print("無効な入力です。1から3の数字を入力してください。")
-        return 
+        return ROUND_TUZITUMA
     if user_input not in janken.values():
         print("無効な入力です。1から3の数字を入力してください。")
-        return
+        return ROUND_TUZITUMA
     if user_input == computer_value:
         print("あいこです。")
         flag_game = 3
