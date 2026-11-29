@@ -32,6 +32,8 @@ def exit_game(flag: int = 1) -> None:
 
 def janken_game() -> None | int:
     EXIT_CODE: int = 9
+    COMPUTER_WINS = 8
+    AIKO = 7
     janken: dict[str, int] = {"グー": 1, "チョキ": 2, "パー": 3}
     computer_hand: str
     computer_value: int
@@ -79,6 +81,10 @@ def janken_game() -> None | int:
     exit_game(flag_game)
     if flag_game == 1:
          return 1
+    if flag_game == 2:
+         return COMPUTER_WINS
+    if flag_game == 3:
+         return AIKO
 
 
 if __name__ == "__main__":
