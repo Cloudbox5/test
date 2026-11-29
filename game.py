@@ -42,7 +42,7 @@ def janken_game() -> None | int:
     flag_game: int = 0
     try:
         user_input: int = int(input("あなたの手を選んでください（1-3）: "))
-    except (ValueError, TypeError):
+    except (ValueError):
         print("無効な入力です。1から3の数字を入力してください。")
         return 
     if user_input not in janken.values():
