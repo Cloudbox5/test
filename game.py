@@ -41,7 +41,10 @@ def janken_game() -> None | int:
     print("じゃんけんの手を入力してください。")
     flag_game: int = 0
     try:
-        user_input: int = int(input("あなたの手を選んでください（1-3）: "))
+        user_input= (input("あなたの手を選んでください（1-3）: "))
+        if user_input.lower() == "n":
+            return 9
+        user_input = int(user_input)
     except (ValueError):
         print("無効な入力です。1から3の数字を入力してください。")
         return 
