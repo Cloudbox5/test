@@ -30,6 +30,8 @@ def rooplay() -> None: #Nを入力するまでじゃんけんを繰り返す。
 def play() -> None: #終了表示付き。ぶっちゃけいらないと思うが、なんとなくで残している。
     janken_game()
     print("ゲームを終了します。")
+
+
 def comthreep() -> None: #コンピュータかプレイヤーが3勝するまで終わらないモード。
     player_wins: int = 0
     computer_wins: int = 0
@@ -49,7 +51,7 @@ def comthreep() -> None: #コンピュータかプレイヤーが3勝するま�
             computer_wins += 1
         elif result == 7:
             aiko += 1
-        elif result == 99:
+        elif result is None:
             aiko += 1
         else:
             pass
