@@ -30,7 +30,7 @@ def exit_game(flag: int = 1) -> None:
             print("あいこなんて面白くないですか？")
             print("それなら、もう一度挑戦してみましょう。")
 
-def janken_game(shadow_mode: bool = True) -> None | int:
+def janken_game(show_computer_hand: bool = False) -> None | int:
     EXIT_CODE: int = 9
     COMPUTER_WINS = 8
     AIKO = 7
@@ -38,7 +38,7 @@ def janken_game(shadow_mode: bool = True) -> None | int:
     computer_hand: str
     computer_value: int
     computer_hand, computer_value = joshu.choice(list(janken.items()))
-    if not shadow_mode:
+    if show_computer_hand:
         print(f"コンピュータの手は: {computer_hand}")
     print("只今より、じゃんけんを開始します。")
     print("1: グー, 2: チョキ, 3: パー")

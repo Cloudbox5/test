@@ -1,10 +1,10 @@
 from game import janken_game
 from time import sleep
-def threeroop(shadou_mode: bool = True) -> None: #通算勝利数が3になるまでじゃんけんを繰り返すモード。
+def threeroop(show_computer_hand: bool = True) -> None: #通算勝利数が3になるまでじゃんけんを繰り返すモード。
     a = 0
     while a < 3:
-        if shadou_mode:
-            result = janken_game(shadow_mode=False)
+        if show_computer_hand:
+            result = janken_game(show_computer_hand=True)
         else:
             result = janken_game()
         if result == 9:
@@ -86,7 +86,7 @@ def select_mode() -> int: #無効な入力やキャンセル時は選択をや�
         return choice
 
     
-def shadow_mode_select():
+def show_computer_hand_select():
     while True:
         try:
             select = input("\nコンピューターの手を表示しますか？今のところ、この設定は1のモードのみに適用されます。(y/n): ")
@@ -111,7 +111,7 @@ def shadow_mode_select():
         return True
 if __name__ == "__main__":
     choice = select_mode()
-    select_shadow = shadow_mode_select()
+    select_shadow = show_computer_hand_select()
     if choice == 1:
         threeroop(select_shadow)
     elif choice == 2:
