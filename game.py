@@ -30,7 +30,7 @@ def exit_game(flag: int = 1) -> None:
             print("あいこなんて面白くないですか？")
             print("それなら、もう一度挑戦してみましょう。")
 
-def janken_game() -> None | int:
+def janken_game(shadow_mode: bool = True) -> None | int:
     EXIT_CODE: int = 9
     COMPUTER_WINS = 8
     AIKO = 7
@@ -38,7 +38,8 @@ def janken_game() -> None | int:
     computer_hand: str
     computer_value: int
     computer_hand, computer_value = joshu.choice(list(janken.items()))
-    print(f"コンピュータの手は: {computer_hand}")
+    if not shadow_mode:
+        print(f"コンピュータの手は: {computer_hand}")
     print("只今より、じゃんけんを開始します。")
     print("1: グー, 2: チョキ, 3: パー")
     print("じゃんけんの手を入力してください。")
@@ -54,30 +55,16 @@ def janken_game() -> None | int:
     if user_input not in janken.values():
         print("無効な入力です。1から3の数字を入力してください。")
         return None
-    if user_input == computer_value:
+    result: int = (user_input - computer_value) % 3
+    if result == 0:
         print("あいこです。")
         flag_game = 3
-    elif user_input == 1:
-        if computer_value == 2:
-            print("あなたの勝ちです。")
-            flag_game = 1
-        else:
-            print("あなたの負けです。")
-            flag_game = 2
-    elif user_input == 2:
-        if computer_value == 3:
-            print("あなたの勝ちです。")
-            flag_game = 1
-        else:
-            print("あなたの負けです。")
-            flag_game = 2
-    elif user_input == 3:
-        if computer_value == 1:
-            print("あなたの勝ちです。")
-            flag_game = 1
-        else:
-            print("あなたの負けです。")
-            flag_game = 2
+    elif result == 2:
+        print("あなたの勝ちです。")
+        flag_game = 1
+    else:
+        print("あなたの負けです。")
+        flag_game = 2
     exit_game(flag_game)
     if flag_game == 1:
          return 1

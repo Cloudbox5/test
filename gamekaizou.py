@@ -1,9 +1,12 @@
 from game import janken_game
 from time import sleep
-def threeroop() -> None: #通算勝利数が3になるまでじゃんけんを繰り返すモード。
+def threeroop(shadou_mode: bool = True) -> None: #通算勝利数が3になるまでじゃんけんを繰り返すモード。
     a = 0
     while a < 3:
-        result = janken_game()
+        if shadou_mode:
+            result = janken_game(shadow_mode=False)
+        else:
+            result = janken_game()
         if result == 9:
             print("ゲームを終了します。")
             break
@@ -69,23 +72,48 @@ def comthreep() -> None: #コンピュータかプレイヤーが3勝するま�
 def select_mode() -> int: #無効な入力やキャンセル時は選択をやり直す。
     while True:
         try:
-            choice: int = int(input("じゃんけんモードを選択してください:\n1: 勝利数3回で終了\n2: Nを入力するまで繰り返す\n3: 1回だけプレイ\n4: コンピュータかプレイヤーが3勝するまで繰り返す\n選択肢 (1-4): "))
+            choice: int = int(input("\nじゃんけんモードを選択してください:\n1: 勝利数3回で終了\n2: Nを入力するまで繰り返す\n3: 1回だけプレイ\n4: コンピュータかプレイヤーが3勝するまで繰り返す\n選択肢 (1-4): "))
         except ValueError:
-            print("無効な入力です。1から4の数字を入力してください。")
+            print("\n無効な入力です。1から4の数字を入力してください。")
             continue
         if choice not in (1, 2, 3,4):
-            print("無効な選択です。1から4の数字を入力してください。")
+            print("\n無効な選択です。1から4の数字を入力してください。")
             continue
-        print(f"OK、あなたの選択は {choice} です。これでよろしいですか？")
+        print(f"\nOK、あなたの選択は {choice} です。これでよろしいですか？")
         if input("y/n : ").lower() != "y":
-            print("選択をキャンセルしました。もう一度選んでください。")
+            print("\n選択をキャンセルしました。もう一度選んでください。")
             continue
         return choice
 
+    
+def shadow_mode_select():
+    while True:
+        try:
+            select = input("\nコンピューターの手を表示しますか？今のところ、この設定は1のモードのみに適用されます。(y/n): ")
+            if select.lower() not in ("y", "n"):
+                print("無効な入力です。yかnを入力してください。")
+                continue
+            elif select.lower() != "y":
+                choice = input("\nコンピューターの手は見えません。よろしいですか？\n(y/n): ")
+                if choice.lower() != "y":
+                    print("選択をキャンセルしました。もう一度選んでください。")
+                    continue
+                else:
+                    return False
+            else:
+                choice = input("\nコンピューターの手は見えます。よろしいですか？\n(y/n): ")
+                if choice.lower() != "y":
+                    print("選択をキャンセルしました。もう一度選んでください。")
+                    continue
+        except ValueError:
+            print("無効な入力です。yかnを入力してください。")
+            continue
+        return True
 if __name__ == "__main__":
     choice = select_mode()
+    select_shadow = shadow_mode_select()
     if choice == 1:
-        threeroop()
+        threeroop(select_shadow)
     elif choice == 2:
         rooplay()
     elif choice == 3:
