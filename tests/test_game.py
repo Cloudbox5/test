@@ -1,25 +1,67 @@
+import random
+
+import pytest
+
 import game
 
 
-def test_janken_game_returns_success_for_win(monkeypatch, capsys):
-    monkeypatch.setattr(game.joshu, "choice", lambda _: ("チョキ", 2))
-    monkeypatch.setattr(game.time, "sleep", lambda _: None)
-    monkeypatch.setattr("builtins.input", lambda _: "1")
+@pytest.mark.parametrize(
+    ("player", "computer", "expected"),
+    [
+        (game.Hand.GU, game.Hand.CHOKI, game.Outcome.WIN),
+        (game.Hand.CHOKI, game.Hand.PA, game.Outcome.WIN),
+        (game.Hand.PA, game.Hand.GU, game.Outcome.WIN),
+        (game.Hand.GU, game.Hand.PA, game.Outcome.LOSE),
+        (game.Hand.CHOKI, game.Hand.GU, game.Outcome.LOSE),
+        (game.Hand.PA, game.Hand.CHOKI, game.Outcome.LOSE),
+        (game.Hand.GU, game.Hand.GU, game.Outcome.DRAW),
+        (game.Hand.CHOKI, game.Hand.CHOKI, game.Outcome.DRAW),
+        (game.Hand.PA, game.Hand.PA, game.Outcome.DRAW),
+    ],
+)
+def test_judge(player: game.Hand, computer: game.Hand, expected: game.Outcome) -> None:
+    assert game.judge(player, computer) is expected
 
-    assert game.janken_game() == 1
-    assert "あなたの勝ちです。" in capsys.readouterr().out
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ("1", game.Hand.GU),
+        ("2", game.Hand.CHOKI),
+        ("3", game.Hand.PA),
+        (" 2 ", game.Hand.CHOKI),
+    ],
+)
+def test_parse_hand_accepts_valid_input(raw: str, expected: game.Hand) -> None:
+    assert game.parse_hand(raw) is expected
 
 
-def test_janken_game_returns_exit_code_for_n(monkeypatch):
-    monkeypatch.setattr(game.joshu, "choice", lambda _: ("グー", 1))
-    monkeypatch.setattr("builtins.input", lambda _: "n")
-
-    assert game.janken_game() == 9
+@pytest.mark.parametrize("raw", ["", "0", "4", "abc", "1.5", "gu"])
+def test_parse_hand_rejects_invalid_input(raw: str) -> None:
+    assert game.parse_hand(raw) is None
 
 
-def test_janken_game_rejects_non_numeric_input(monkeypatch, capsys):
-    monkeypatch.setattr(game.joshu, "choice", lambda _: ("グー", 1))
-    monkeypatch.setattr("builtins.input", lambda _: "invalid")
+@pytest.mark.parametrize(
+    ("hand", "expected"),
+    [
+        (game.Hand.GU, "グー"),
+        (game.Hand.CHOKI, "チョキ"),
+        (game.Hand.PA, "パー"),
+    ],
+)
+def test_hand_label(hand: game.Hand, expected: str) -> None:
+    assert hand.label == expected
 
-    assert game.janken_game() is None
-    assert "無効な入力です。" in capsys.readouterr().out
+
+def test_draw_hand_returns_hand() -> None:
+    assert isinstance(game.draw_hand(), game.Hand)
+
+
+def test_draw_hand_is_reproducible_with_seed() -> None:
+    first = game.draw_hand(random.Random(42))
+    second = game.draw_hand(random.Random(42))
+    assert first is second
+
+
+def test_draw_hand_works_without_rng() -> None:
+    assert game.draw_hand() in game.Hand
