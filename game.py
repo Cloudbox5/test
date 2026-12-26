@@ -13,6 +13,7 @@ class Hand(IntEnum):
         return _HAND_LABELS[self]
 
 
+_HANDS: tuple[Hand, ...] = tuple(Hand)
 _HAND_LABELS: dict[Hand, str] = {
     Hand.GU: "グー",
     Hand.CHOKI: "チョキ",
@@ -28,7 +29,7 @@ class Outcome(Enum):
 
 def judge(player: Hand, computer: Hand) -> Outcome:
     """プレイヤーとコンピューターの手を比べて勝敗を返す。"""
-    difference = (int(player) - int(computer)) % 3
+    difference = (int(player) - int(computer)) % len(_HANDS)
     if difference == 0:
         return Outcome.DRAW
     if difference == 2:
@@ -46,6 +47,5 @@ def parse_hand(raw: str) -> Hand | None:
 
 def draw_hand(rng: random.Random | None = None) -> Hand:
     """コンピューターの手をランダムに選ぶ。"""
-    if rng is None:
-        return random.choice(list(Hand))
-    return rng.choice(list(Hand))
+    chooser = random if rng is None else rng
+    return chooser.choice(_HANDS)

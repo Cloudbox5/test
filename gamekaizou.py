@@ -12,6 +12,11 @@ class GameMode(IntEnum):
     FIRST_TO_THREE = 4
 
 
+TARGET_WINS = 3
+EXIT_CHARACTERS = "それとも"
+EXIT_CHARACTER_DELAY_SECONDS = 1.0
+EXIT_PAUSE_SECONDS = 0.2
+
 MODE_MENU = """じゃんけんモードを選択してください:
 1: 勝利数3回で終了
 2: Nを入力するまで繰り返す
@@ -48,10 +53,10 @@ def ask_yes_no(question: str) -> bool:
 
 def sleep_exit() -> None:
     """「そ れ と も」を1文字ずつ表示する演出。"""
-    for character in ("そ", "れ", "と", "も"):
-        time.sleep(1)
+    for character in EXIT_CHARACTERS:
+        time.sleep(EXIT_CHARACTER_DELAY_SECONDS)
         print(character)
-    time.sleep(0.2)
+    time.sleep(EXIT_PAUSE_SECONDS)
 
 
 def show_consolation(outcome: game.Outcome) -> None:
@@ -69,21 +74,26 @@ def play_round(show_computer_hand: bool) -> game.Outcome | None:
         print(f"コンピュータの手は: {computer_hand.label}")
     print("只今より、じゃんけんを開始します。")
     print("1: グー, 2: チョキ, 3: パー")
-    player_hand: game.Hand | None = None
-    while player_hand is None:
+
+    while True:
         raw = input(HAND_PROMPT)
         if raw.strip().lower() == "n":
             return None
+
         player_hand = game.parse_hand(raw)
         if player_hand is None:
             print(INVALID_HAND_MESSAGE)
-    outcome = game.judge(player_hand, computer_hand)
-    print(OUTCOME_MESSAGES[outcome])
-    show_consolation(outcome)
-    return outcome
+            continue
+
+        outcome = game.judge(player_hand, computer_hand)
+        print(OUTCOME_MESSAGES[outcome])
+        show_consolation(outcome)
+        return outcome
 
 
-def play_until_wins(show_computer_hand: bool, target_wins: int = 3) -> None:
+def play_until_wins(
+    show_computer_hand: bool, target_wins: int = TARGET_WINS
+) -> None:
     """プレイヤーが target_wins 勝するまでじゃんけんを繰り返す。"""
     wins = 0
     while wins < target_wins:
@@ -96,7 +106,9 @@ def play_until_wins(show_computer_hand: bool, target_wins: int = 3) -> None:
         if wins >= target_wins:
             print("おめでとうございます！ゲームクリアです。")
             return
-        print(f"現在の勝利数: {wins}。あと{target_wins - wins}回勝利でゲームクリアです。")
+        print(
+            f"現在の勝利数: {wins}。あと{target_wins - wins}回勝利でゲームクリアです。"
+        )
 
 
 def play_until_quit(show_computer_hand: bool) -> None:
@@ -123,11 +135,13 @@ def play_first_to_three(show_computer_hand: bool) -> None:
     computer_wins = 0
     round_number = 1
     print(
-        "このモードはあなたもしくはコンピューターが3勝するまで終わりません。\nでは、始めましょう。"
+        "このモードはあなたもしくはコンピューターが3勝するまで終わりません。\n"
+        "では、始めましょう。"
     )
     time.sleep(0.4)
     print("準備はよろしいです。")
-    while player_wins < 3 and computer_wins < 3:
+
+    while player_wins < TARGET_WINS and computer_wins < TARGET_WINS:
         print(f"Round {round_number}")
         result = play_round(show_computer_hand)
         if result is None:
@@ -137,15 +151,18 @@ def play_first_to_three(show_computer_hand: bool) -> None:
             player_wins += 1
         elif result is game.Outcome.LOSE:
             computer_wins += 1
-        if player_wins >= 3 or computer_wins >= 3:
+
+        if player_wins >= TARGET_WINS or computer_wins >= TARGET_WINS:
             break
+
         print(
-            f"現在の勝利数は、\nコンピューター{computer_wins}勝、\nあなた{player_wins}勝です。\n"
-            "がんばってください!"
+            f"現在の勝利数は、\nコンピューター{computer_wins}勝、\n"
+            f"あなた{player_wins}勝です。\nがんばってください!"
         )
         time.sleep(0.18)
         round_number += 1
-    if player_wins >= 3:
+
+    if player_wins >= TARGET_WINS:
         print("あなたの勝利ですね")
     else:
         print("あなたは敗北者です。")
@@ -161,7 +178,10 @@ def select_mode() -> GameMode:
         except ValueError:
             print("\n無効な入力です。1から4の数字を入力してください。")
             continue
-        if ask_yes_no(f"\nOK、あなたの選択は {mode.value} です。これでよろしいですか？"):
+
+        if ask_yes_no(
+            f"\nOK、あなたの選択は {mode.value} です。これでよろしいですか？"
+        ):
             return mode
         print("\n選択をキャンセルしました。もう一度選んでください。")
 
